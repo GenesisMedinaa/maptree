@@ -110,6 +110,30 @@ class KeyValuePair{
     void setValue(string v){ 
         value = v; 
     }
+
+    bool operator<(const KeyValuePair& other) const {
+        return getKey() < other.getKey();
+    }
+
+    bool operator>(const KeyValuePair& other) const {
+        return getKey() > other.getKey();
+    }
+
+    bool operator<=(const KeyValuePair& other) const {
+        return getKey() <= other.getKey();
+    }
+
+    bool operator>=(const KeyValuePair& other) const {
+        return getKey() >= other.getKey();
+    }
+
+    bool operator==(const KeyValuePair& other) const {
+        return getKey() == other.getKey();
+    }
 };
+
+class TreeMap{
+    
+}
 
 #endif
