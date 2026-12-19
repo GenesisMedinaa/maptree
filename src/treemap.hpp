@@ -1,0 +1,87 @@
+#ifndef TREEMAP_HPP
+#define TREEMAP_HPP
+
+struct splayNode {
+    int data;
+    splayNode* left;
+    splayNode* right;
+};
+
+splayNode* GetNewNode(int data) {
+    splayNode* newNode = new splayNode;
+    newNode->data = data;
+    newNode->left = nullptr;
+    newNode->right = nullptr;
+    return newNode;
+}
+
+splayNode* Insert(splayNode* root, int data) {
+    if (root == nullptr) {
+        return GetNewNode(data);
+    }
+
+    if (data <= root->data) {
+        root->left = Insert(root->left, data);
+    } else {
+        root->right = Insert(root->right, data);
+    }
+
+    return root;
+}
+
+bool Search(splayNode* root, int data) {
+    if (root == nullptr) {
+        return false;
+    }
+    if (root->data == data) {
+        return true;
+    }
+    if (data <= root->data) {
+        return Search(root->left, data);
+    }
+    return Search(root->right, data);
+}
+
+splayNode* FindMin(splayNode* root) {
+    while (root != nullptr && root->left != nullptr) {
+        root = root->left;
+    }
+    return root;
+}
+
+splayNode* Delete(splayNode* root, int data) {
+    if (root == nullptr) {
+        return root;
+    }
+    if (data < root->data) {
+        root->left = Delete(root->left, data);
+    } else if (data > root->data) {
+        root->right = Delete(root->right, data);
+    } else {
+        if (root->left == nullptr && root->right == nullptr) {
+            delete root;
+            root = nullptr;
+        } else if (root->left == nullptr) {
+            splayNode* temp = root;
+            root = root->right;
+            delete temp;
+        } else if (root->right == nullptr) {
+            splayNode* temp = root;
+            root = root->left;
+            delete temp;
+        } else {
+            splayNode* temp = FindMin(root->right);
+            root->data = temp->data;
+            root->right = Delete(root->right, temp->data);
+        }
+    }
+    return root;
+}
+
+class KeyValuePair{
+    private:
+    string key;
+    string value;
+}
+
+#endif
