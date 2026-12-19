@@ -133,7 +133,12 @@ class KeyValuePair{
 };
 
 class TreeMap{
-    
+    private:
+    SplayTree<KeyValuePair> tree;
+
+    public:
+    TreeMap();
+
 }
 
 #endif
