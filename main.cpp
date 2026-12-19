@@ -1,6 +1,16 @@
 #include <iostream>
+#include "src/treemap.hpp"
  
 int main() {
+TreeMap t;
+t.insert("someKey", "someValue"); // This should save the key-value pair in the map
+t.get("someKey");             // This should return the value "someValue"
+cout << t.get("someKey") << endl;
+
+t.remove("someKey");
+
+
+
   TreeMap map;
  
   // Insert a number of key-value pairs into the tree map
@@ -18,5 +28,5 @@ int main() {
   cout << map.get("keyDoesNotExist");
  
   // Deletes the key-value pair from the tree map
-  cout << map.delete("keyOne");
+  map.remove("keyOne");
 }

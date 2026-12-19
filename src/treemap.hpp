@@ -56,7 +56,7 @@ class KeyValuePair{
         return getKey() == other.getKey();
     }
 };
-//BST TO SPLAY TREE HERE
+//BST TO SPLAY TREE HERE genetic build --- step 1 and 2
 class SplayTree {
 private:
 struct splayNode {
@@ -143,7 +143,8 @@ public:
     void insert(KeyValuePair data) {
         root = Insert(root, data);
     }
-    
+
+    //find pair stored 
     KeyValuePair* find(KeyValuePair data) {
         splayNode* current = root;
         while (current != nullptr) {
