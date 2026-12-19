@@ -138,7 +138,11 @@ class TreeMap{
 
     public:
     TreeMap();
+    void insert (string key, string value){
+        KeyValuePair pair(key, value);
+        tree.insert(TreeMap);
 
 }
+};
 
 #endif
