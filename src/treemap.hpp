@@ -56,16 +56,16 @@ class KeyValuePair{
         return getKey() == other.getKey();
     }
 };
-//BST TO SPLAY TREE HERE genetic build --- step 1 and 2
+    //BST TO SPLAY TREE HERE genetic build --- step 1 and 2
 class SplayTree {
-private:
-struct splayNode {
+    private:
+    struct splayNode {
         KeyValuePair data;
         splayNode* left;
         splayNode* right;
     };
     splayNode* root;
-splayNode* GetNewNode(KeyValuePair data) {
+    splayNode* GetNewNode(KeyValuePair data) {
     splayNode* newNode = new splayNode;
     newNode->data = data;
     newNode->left = nullptr;
@@ -77,13 +77,11 @@ splayNode* Insert(splayNode* root, KeyValuePair data) {
     if (root == nullptr) {
         return GetNewNode(data);
     }
-
     if (data <= root->data) {
         root->left = Insert(root->left, data);
     } else {
         root->right = Insert(root->right, data);
     }
-
     return root;
 }
 
@@ -145,19 +143,19 @@ public:
     }
 
     //find pair stored 
-    KeyValuePair* find(KeyValuePair data) {
-        splayNode* current = root;
-        while (current != nullptr) {
-            if (data == current->data) {
-                return &current -> data;
-            } else if (data < current->data) {
+KeyValuePair* find(KeyValuePair data) {
+    splayNode* current = root;
+    while (current != nullptr) {
+        if (data == current->data) {
+            return &current -> data;
+            }else if (data < current->data) {
                 current = current -> left;
-            } else {
+            }else {
                 current = current -> right;
+            }
         }
+        return nullptr;
     }
-    return nullptr;
-}
     void remove(KeyValuePair data) {
         root = Delete(root, data);
     }
