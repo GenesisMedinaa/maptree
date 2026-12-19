@@ -1,6 +1,10 @@
 #ifndef TREEMAP_HPP
 #define TREEMAP_HPP
 
+#include <string>
+#include <iostream>
+using namespace std;
+
 struct splayNode {
     int data;
     splayNode* left;
@@ -82,6 +86,30 @@ class KeyValuePair{
     private:
     string key;
     string value;
-}
+
+    public:
+    KeyValuePair(){
+        key = "";
+        value = "";
+    }
+    KeyValuePair(string k, string v) {
+        key = k;
+        value = v;
+    }
+    //getters
+    string getKey() const{ 
+        return key; 
+    }
+    string getValue() const{ 
+        return value; 
+    }
+    //setters
+    void setKey(string k){ 
+        key = k; 
+    }
+    void setValue(string v){ 
+        value = v; 
+    }
+};
 
 #endif
