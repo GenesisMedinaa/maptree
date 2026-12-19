@@ -148,8 +148,11 @@ public:
         splayNode* current = root;
         while (current != nullptr) {
             if (data == current->data) {
+                return &current -> data;
             } else if (data < current->data) {
+                current = current -> left;
             } else {
+                current = current -> right;
         }
     }
     return nullptr;
@@ -166,11 +169,12 @@ class TreeMap{
 
     public:
     TreeMap() {}
+    //step 6
     void insert (string key, string value){
         KeyValuePair pair(key, value);
         tree.insert(pair);
 }
-
+//step 7
 string get(string key){
     KeyValuePair target(key, "");
     KeyValuePair* found = tree.find(target);
@@ -178,6 +182,11 @@ string get(string key){
         return found->getValue();
     }
     return "";
+    }
+    //step 8
+    void remove(string key){
+        KeyValuePair target(key, "");
+        tree.remove(target);
     }
 };
 
